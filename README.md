@@ -1,335 +1,456 @@
-Nama : Adelia Rizky Cantika
-NIM : 20240801059
 
-# Sistem Pola Makan Sehat
+<!-- BANNER UTAMA -->
 
-[![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
-[![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![Filament](https://img.shields.io/badge/Filament-v3-FDAE4B)](https://filamentphp.com/)
-[![Livewire](https://img.shields.io/badge/Livewire-3-4E56A6)](https://livewire.laravel.com/)
-[![MariaDB](https://img.shields.io/badge/MariaDB-Database-003545?logo=mariadb&logoColor=white)](https://mariadb.org/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+<p align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:211B35,50:71539D,100:B49AD8&height=230&section=header&text=Meal%20Plan&fontSize=55&fontColor=FFFFFF&fontAlignY=35&desc=Sistem%20Perencanaan%20Pola%20Makan%20Sehat&descSize=19&descAlignY=57" alt="Banner Meal Plan"/>
+</p>
 
-Aplikasi web untuk membantu pengguna merencanakan pola makan, menghitung estimasi kebutuhan kalori harian, menyusun *meal plan*, mencatat konsumsi, dan mengelola daftar belanja secara terintegrasi.
+<h3 align="center">
+  Sistem Perencanaan Pola Makan Sehat
+</h3>
 
-Proyek ini dikembangkan sebagai **Capstone Project Program Studi Sistem Informasi Universitas Esa Unggul**.
+<p align="center">
+  Aplikasi Web • Manajemen Nutrisi • Perencanaan Makan • REST API
+</p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white"/>
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Filament-3-FDAE4B?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Livewire-3-4E56A6?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white"/>
+</p>
 
-## Daftar Isi
+<p align="center">
+  <img src="https://img.shields.io/badge/Proyek-Capstone%20Project-71539D?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Deployment-Pernah%20Dideploy-9575CD?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Tahun-2026-71539D?style=flat-square"/>
+</p>
 
-- [Tentang Proyek](#tentang-proyek)
-- [Fitur Utama](#fitur-utama)
-- [Aktor dan Hak Akses](#aktor-dan-hak-akses)
-- [Teknologi](#teknologi)
-- [Arsitektur Singkat](#arsitektur-singkat)
-- [Struktur Proyek](#struktur-proyek)
-- [Persyaratan Sistem](#persyaratan-sistem)
-- [Instalasi Lokal](#instalasi-lokal)
-- [Konfigurasi Lingkungan](#konfigurasi-lingkungan)
-- [Menjalankan Aplikasi](#menjalankan-aplikasi)
-- [Akses Panel Administrator](#akses-panel-administrator)
-- [Pengujian](#pengujian)
-- [API dan Dokumentasi](#api-dan-dokumentasi)
-- [Deployment](#deployment)
-- [Tangkapan Layar](#tangkapan-layar)
-- [Catatan Keamanan](#catatan-keamanan)
-- [Kontributor](#kontributor)
-- [Lisensi dan Penggunaan](#lisensi-dan-penggunaan)
+<p align="center">
+  <a href="#tentang-proyek">Tentang Proyek</a> •
+  <a href="#fitur-utama">Fitur</a> •
+  <a href="#teknologi-yang-digunakan">Teknologi</a> •
+  <a href="#arsitektur-sistem">Arsitektur</a> •
+  <a href="#tampilan-aplikasi">Tampilan</a> •
+  <a href="#instalasi-lokal">Instalasi</a>
+</p>
 
 ---
 
 ## Tentang Proyek
 
-Pengelolaan pola makan sering melibatkan beberapa proses yang terpisah, seperti menghitung kebutuhan kalori, memilih makanan, menyusun jadwal makan, mencatat konsumsi, dan menyiapkan daftar belanja.
+**Meal Plan (Sistem Pola Makan Sehat)** merupakan aplikasi berbasis web yang dirancang untuk membantu pengguna mengelola kebutuhan nutrisi, menyusun rencana makan harian, memantau konsumsi makanan, serta mengatur daftar belanja dalam satu sistem yang terintegrasi.
 
-Sistem Pola Makan Sehat menyatukan proses tersebut dalam satu aplikasi berbasis web. Data tubuh dan tingkat aktivitas pengguna digunakan untuk menghitung estimasi kebutuhan kalori harian dengan persamaan Harris-Benedict revisi. Hasil perhitungan menjadi pembanding bagi rencana makan dan konsumsi aktual pengguna.
+Aplikasi ini menghitung estimasi kebutuhan kalori harian berdasarkan data tubuh dan tingkat aktivitas pengguna dengan menggunakan persamaan Harris-Benedict revisi.
 
-Aplikasi ini berfungsi sebagai alat bantu perencanaan. Hasil perhitungan tidak menggantikan diagnosis, rekomendasi, atau konsultasi dari tenaga kesehatan dan ahli gizi.
+Proyek ini dikembangkan sebagai Capstone Project di Universitas Esa Unggul dengan menerapkan konsep pengembangan perangkat lunak, perancangan sistem informasi, pengelolaan basis data, autentikasi pengguna, serta deployment berbasis container.
+
+### Tujuan Pengembangan
+
+- Mempermudah pengguna dalam merencanakan pola makan sehari-hari.
+- Memberikan estimasi kebutuhan kalori berdasarkan kondisi tubuh pengguna.
+- Membantu pengguna memantau konsumsi makanan dan asupan nutrisi.
+- Mengintegrasikan rencana makan dengan pengelolaan daftar belanja.
+- Menyediakan sistem pengelolaan data melalui panel administrator.
+- Mendukung pengembangan dan integrasi aplikasi melalui REST API.
 
 ---
 
 ## Fitur Utama
 
-### Autentikasi dan Profil
+### 01. Autentikasi dan Profil Pengguna
 
-- Registrasi menggunakan email dan kata sandi.
+- Registrasi akun menggunakan email dan kata sandi.
 - Login dan logout pengguna.
-- Dukungan autentikasi Google apabila kredensial OAuth telah dikonfigurasi.
-- Pengelolaan nama, email, jenis kelamin, usia, tinggi badan, berat badan, dan tingkat aktivitas.
+- Autentikasi Google apabila konfigurasi OAuth tersedia.
+- Pengelolaan informasi profil pengguna.
+- Pengelolaan usia, jenis kelamin, tinggi badan, dan berat badan.
+- Pengaturan tingkat aktivitas pengguna.
 - Perubahan kata sandi.
 - Pembatasan akses berdasarkan peran dan kepemilikan data.
 
-### Dashboard Pengguna
+### 02. Dashboard Pengguna
 
-- Estimasi target kalori harian.
-- Kalori yang telah dikonsumsi.
-- Sisa atau kelebihan kalori.
-- Ringkasan protein, karbohidrat, dan lemak.
-- Jadwal makan hari ini.
-- Status makanan sudah atau belum dikonsumsi.
-- Catatan makanan tambahan.
-- Rekomendasi menu sehat.
+- Menampilkan estimasi kebutuhan kalori harian.
+- Menampilkan jumlah kalori yang telah dikonsumsi.
+- Menampilkan sisa atau kelebihan kalori.
+- Ringkasan konsumsi protein, karbohidrat, dan lemak.
+- Menampilkan jadwal makan harian.
+- Menampilkan status konsumsi makanan.
+- Ringkasan makanan tambahan.
+- Rekomendasi menu makanan sehat.
 
-### Koleksi Makanan
+### 03. Koleksi Makanan
 
 - Pencarian makanan berdasarkan nama atau deskripsi.
-- Filter kategori dan jenis makanan.
-- Makanan pribadi, publik, dan rekomendasi.
-- Informasi kalori, protein, karbohidrat, lemak, porsi, dan deskripsi.
-- CRUD makanan pribadi.
+- Penyaringan berdasarkan kategori dan jenis makanan.
+- Pengelolaan makanan pribadi, publik, dan rekomendasi.
+- Informasi kalori, protein, karbohidrat, dan lemak.
+- Informasi porsi dan deskripsi makanan.
+- Penambahan, pembaruan, dan penghapusan makanan pribadi.
 - Penambahan makanan langsung ke rencana makan.
-- Gambar makanan global yang dapat dikelola administrator.
+- Pengelolaan gambar makanan global oleh administrator.
 
-### Rencana Makan
+### 04. Perencanaan Makan
 
-- Penyusunan rencana berdasarkan tanggal.
-- Pembagian waktu makan: sarapan, makan siang, makan malam, dan cemilan.
-- Pemilihan makanan dan jumlah porsi.
-- Catatan tambahan pada setiap menu.
-- Penandaan makanan sudah atau belum dikonsumsi.
-- Perhitungan total kalori rencana.
+- Penyusunan rencana makan berdasarkan tanggal.
+- Pembagian waktu makan menjadi sarapan, makan siang, makan malam, dan cemilan.
+- Pemilihan makanan berdasarkan koleksi yang tersedia.
+- Pengaturan jumlah porsi makanan.
+- Penambahan catatan pada setiap menu.
+- Penandaan status makanan sudah atau belum dikonsumsi.
+- Perhitungan total kalori secara otomatis.
 - Perbandingan total kalori dengan target harian.
-- Perhitungan kalori yang telah dikonsumsi.
-- Penghapusan item atau seluruh rencana makan pada tanggal tertentu.
+- Penghapusan item makanan atau seluruh rencana pada tanggal tertentu.
 
-> Nilai internal waktu makan cemilan disimpan sebagai `snack` pada basis data, sedangkan antarmuka pengguna menampilkan label **Cemilan**.
-
-### Makanan Tambahan
+### 05. Pencatatan Makanan Tambahan
 
 - Pencatatan makanan yang dikonsumsi di luar rencana makan.
-- Penyimpanan tanggal, waktu makan, porsi, kalori, protein, karbohidrat, lemak, dan catatan.
+- Pengaturan tanggal, waktu makan, dan jumlah porsi.
+- Pencatatan kalori, protein, karbohidrat, dan lemak.
 - Pembaruan otomatis pada ringkasan konsumsi harian.
-- Penyimpanan makanan sebagai koleksi pribadi agar dapat digunakan kembali.
+- Penyimpanan makanan tambahan ke koleksi pribadi.
 
-### Daftar Belanja
+### 06. Pengelolaan Daftar Belanja
 
-- Penambahan, perubahan, pencarian, penyaringan, dan penghapusan item.
-- Informasi jumlah, satuan, kategori belanja, kategori makanan, dan catatan.
-- Informasi kalori, protein, karbohidrat, dan lemak.
-- Status sudah atau belum dibeli.
+- Penambahan, perubahan, dan penghapusan item belanja.
+- Pencarian dan penyaringan item.
+- Pengaturan jumlah, satuan, kategori, dan catatan.
+- Pencatatan informasi nutrisi makanan.
+- Penandaan status sudah atau belum dibeli.
 - Pengelompokan item berdasarkan kategori.
-- Pembersihan item yang telah selesai.
-- Item bernutrisi yang telah dibeli dapat tersedia pada pilihan rencana makan.
+- Pembersihan item belanja yang telah selesai.
+- Integrasi item makanan yang telah dibeli dengan rencana makan.
 
-### Panel Administrator
+### 07. Panel Administrator
 
-Administrator dapat mengelola:
+Panel administrator dikembangkan menggunakan Filament untuk mempermudah pengelolaan data aplikasi.
 
-- Pengguna.
-- Peran dan izin.
-- Kategori makanan.
-- Data makanan.
-- Status publik dan rekomendasi.
-- Bahan makanan.
-- Rencana makan.
-- Detail rencana makan.
-- Daftar belanja.
-- Nama dan subjudul website.
-- Logo website.
-- Latar halaman login dan registrasi.
-- Gambar global makanan.
-- Catatan aktivitas.
+Fitur administrator meliputi:
 
-### API
+- Pengelolaan pengguna.
+- Pengelolaan peran dan hak akses.
+- Pengelolaan kategori makanan.
+- Pengelolaan data makanan.
+- Pengelolaan makanan publik dan rekomendasi.
+- Pengelolaan bahan makanan.
+- Pengelolaan rencana dan detail rencana makan.
+- Pengelolaan daftar belanja.
+- Pengaturan nama dan subjudul website.
+- Pengelolaan logo website.
+- Pengaturan latar belakang halaman autentikasi.
+- Pengelolaan gambar makanan global.
+- Pemantauan catatan aktivitas.
 
-- Autentikasi token menggunakan Laravel Sanctum.
-- Layanan API untuk sumber daya Filament.
+### 08. REST API dan Integrasi
+
+- Autentikasi berbasis token menggunakan Laravel Sanctum.
+- Penyediaan layanan API untuk sumber daya Filament.
 - Dokumentasi endpoint menggunakan Scramble.
-- Dukungan pengembangan integrasi lanjutan.
+- Mendukung pengembangan dan integrasi aplikasi lebih lanjut.
 
 ---
 
 ## Aktor dan Hak Akses
 
-| Aktor | Hak akses utama |
-|---|---|
-| Pengguna | Mengelola profil, data tubuh, makanan pribadi, rencana makan, konsumsi harian, makanan tambahan, dan daftar belanja |
-| Administrator | Mengelola pengguna, peran, kategori, makanan, rekomendasi, data transaksi, dan pengaturan tampilan website |
+| Aktor | Hak Akses |
+| :--- | :--- |
+| Pengguna | Mengelola profil, data tubuh, koleksi makanan, rencana makan, konsumsi harian, makanan tambahan, dan daftar belanja. |
+| Administrator | Mengelola pengguna, peran, izin, kategori makanan, rekomendasi, data aplikasi, dan pengaturan website. |
 
-Pengguna biasa tidak dapat mengakses panel administrator. Setiap pengguna hanya dapat mengelola data yang menjadi miliknya, kecuali administrator memiliki kewenangan sesuai peran yang diberikan.
+Sistem menerapkan pembatasan akses berdasarkan peran, izin, dan kepemilikan data masing-masing pengguna.
 
 ---
 
-## Teknologi
+## Teknologi yang Digunakan
 
-| Bagian | Teknologi |
-|---|---|
-| Framework utama | Laravel 12 |
-| Bahasa pemrograman | PHP 8.3 |
-| Antarmuka pengguna | Blade dan Livewire |
-| Panel administrator | Filament 3 |
-| Basis data | MariaDB |
-| ORM | Eloquent ORM |
-| Web server | Nginx |
-| Lingkungan | Docker |
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=laravel,php,html,css,mysql,docker,nginx,git,github,vscode&perline=10"/>
+</p>
+
+| Komponen | Teknologi |
+| :--- | :--- |
+| Framework Backend | Laravel 12 |
+| Bahasa Pemrograman | PHP 8.3 |
+| Antarmuka Pengguna | Blade dan Livewire 3 |
+| Panel Administrator | Filament v3 |
+| Pengelolaan Hak Akses | Filament Shield |
+| Basis Data | MariaDB |
+| Object-Relational Mapping | Eloquent ORM |
 | Autentikasi API | Laravel Sanctum |
 | Dokumentasi API | Scramble |
-| API Filament | Rupadana Filament API Service |
-| Pengendalian versi | Git dan GitHub |
-| Deployment | VPS |
+| Layanan API | Rupadana Filament API Service |
+| Web Server | Nginx |
+| Lingkungan Pengembangan | Docker dan Docker Compose |
+| Version Control | Git dan GitHub |
+| Deployment Sebelumnya | Virtual Private Server (VPS) |
+| Perhitungan Kalori | Persamaan Harris-Benedict Revisi |
 
 ---
 
-## Arsitektur Singkat
+## Arsitektur Sistem
 
-```text
-Pengguna / Administrator
-          │
-          ▼
-Blade + Livewire / Filament
-          │
-          ▼
-Laravel Application
-          │
-          ├── Autentikasi dan Otorisasi
-          ├── Validasi
-          ├── Logika Perhitungan Kalori
-          ├── Sinkronisasi Data Makanan
-          └── REST API
-          │
-          ▼
-Eloquent ORM
-          │
-          ▼
-MariaDB
+```mermaid
+flowchart TD
+    A[Pengguna] --> C[Nginx Web Server]
+    B[Administrator] --> C
+
+    C --> D[Blade dan Livewire]
+    C --> E[Panel Filament]
+
+    D --> F[Laravel Application]
+    E --> F
+
+    F --> G[Autentikasi dan Otorisasi]
+    F --> H[Perhitungan Kalori]
+    F --> I[Pengelolaan Makanan dan Nutrisi]
+    F --> J[REST API]
+
+    G --> K[Eloquent ORM]
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L[(MariaDB Database)]
 ```
 
-Docker digunakan untuk menjalankan layanan PHP, Nginx, dan MariaDB secara konsisten pada lingkungan pengembangan dan deployment.
+Aplikasi menggunakan Docker untuk menjalankan layanan PHP, Nginx, dan MariaDB dalam lingkungan pengembangan yang terintegrasi.
+
+### Alur Kerja Sistem
+
+1. Pengguna melakukan registrasi atau login.
+2. Pengguna melengkapi informasi profil dan data tubuh.
+3. Sistem menghitung estimasi kebutuhan kalori harian.
+4. Pengguna memilih makanan dan menyusun rencana makan.
+5. Sistem menghitung total kalori dan informasi nutrisi.
+6. Pengguna mencatat konsumsi makanan harian.
+7. Sistem memperbarui ringkasan pada dashboard.
+8. Pengguna dapat mengelola kebutuhan belanja makanan.
+
+---
+
+## Tampilan Aplikasi
+
+Bagian ini menampilkan antarmuka dan hasil pengembangan aplikasi Meal Plan.
+
+| Halaman | Keterangan |
+| :--- | :--- |
+| Login dan Registrasi | Antarmuka autentikasi pengguna. |
+| Dashboard | Ringkasan kebutuhan kalori dan konsumsi harian. |
+| Koleksi Makanan | Pengelolaan makanan dan informasi nutrisi. |
+| Rencana Makan | Penyusunan jadwal makan harian. |
+| Makanan Tambahan | Pencatatan konsumsi di luar rencana makan. |
+| Daftar Belanja | Pengelolaan kebutuhan belanja makanan. |
+| Profil Pengguna | Pengelolaan informasi pribadi dan data tubuh. |
+| Panel Administrator | Pengelolaan seluruh data aplikasi. |
+
+Dokumentasi visual aplikasi akan ditambahkan melalui tangkapan layar asli dari hasil pengembangan.
+
+<!--
+Aktifkan bagian berikut setelah screenshot berhasil diunggah.
+
+### Halaman Login
+
+![Halaman Login](docs/screenshots/login.png)
+
+### Halaman Registrasi
+
+![Halaman Registrasi](docs/screenshots/register.png)
+
+### Dashboard Pengguna
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Koleksi Makanan
+
+![Koleksi Makanan](docs/screenshots/makanan.png)
+
+### Rencana Makan
+
+![Rencana Makan](docs/screenshots/meal-plan.png)
+
+### Makanan Tambahan
+
+![Makanan Tambahan](docs/screenshots/makanan-tambahan.png)
+
+### Daftar Belanja
+
+![Daftar Belanja](docs/screenshots/daftar-belanja.png)
+
+### Profil Pengguna
+
+![Profil Pengguna](docs/screenshots/profil.png)
+
+### Panel Administrator
+
+![Panel Administrator](docs/screenshots/admin-panel.png)
+-->
 
 ---
 
 ## Struktur Proyek
 
 ```text
-project/
+meal-plan-web-app/
+├── db/
+├── docs/
+├── nginx/
+├── php/
+├── src/
+│   ├── app/
+│   │   ├── Filament/
+│   │   ├── Http/
+│   │   ├── Livewire/
+│   │   ├── Models/
+│   │   ├── Policies/
+│   │   └── Providers/
+│   ├── bootstrap/
+│   ├── config/
+│   ├── database/
+│   │   ├── migrations/
+│   │   └── seeders/
+│   ├── public/
+│   ├── resources/
+│   │   └── views/
+│   ├── routes/
+│   ├── storage/
+│   ├── tests/
+│   ├── artisan
+│   ├── composer.json
+│   └── package.json
+├── .gitignore
 ├── docker-compose.yml
-├── README.md
-└── src/
-    ├── app/
-    │   ├── Filament/
-    │   ├── Http/
-    │   ├── Livewire/
-    │   ├── Models/
-    │   ├── Policies/
-    │   └── Providers/
-    ├── bootstrap/
-    ├── config/
-    ├── database/
-    │   ├── migrations/
-    │   └── seeders/
-    ├── public/
-    ├── resources/
-    │   └── views/
-    ├── routes/
-    ├── storage/
-    ├── tests/
-    ├── artisan
-    ├── composer.json
-    └── package.json
+└── README.md
 ```
 
 ---
 
 ## Persyaratan Sistem
 
-Pastikan perangkat telah memiliki:
+Sebelum menjalankan aplikasi pada lingkungan pengembangan baru, pastikan perangkat memiliki:
 
 - Git.
 - Docker Desktop atau Docker Engine.
 - Docker Compose.
-- Node.js dan npm untuk membangun aset frontend.
-- Peramban modern.
+- Node.js dan npm.
+- Browser modern.
+- Sertifikat SSL lokal untuk konfigurasi HTTPS.
 
-Composer dan PHP dapat dijalankan melalui container Docker sehingga tidak wajib dipasang langsung pada sistem operasi host.
+PHP dan Composer dapat dijalankan melalui container Docker sehingga tidak wajib dipasang langsung pada perangkat.
 
 ---
 
 ## Instalasi Lokal
 
-### 1. Clone repositori
+> Panduan berikut ditujukan untuk instalasi baru. Jangan mengganti APP_KEY, menimpa konfigurasi lingkungan, atau melakukan reset database pada aplikasi yang sudah berjalan.
+
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/adeliarizkycantika/project.git
-cd project
+git clone https://github.com/adeliarizkycantika/meal-plan-web-app.git
+
+cd meal-plan-web-app
 ```
 
-### 2. Salin file konfigurasi
+Akses repository diperlukan apabila repository masih bersifat Private.
+
+### 2. Konfigurasi Lingkungan
+
+Untuk instalasi baru, salin file konfigurasi contoh.
 
 ```bash
 cp src/.env.example src/.env
 ```
 
-Sesuaikan konfigurasi pada `src/.env`, terutama koneksi basis data, URL aplikasi, email, dan OAuth Google apabila digunakan.
+Sesuaikan konfigurasi aplikasi, basis data, email, dan Google OAuth apabila digunakan.
 
-### 3. Bangun dan jalankan container
+### 3. Konfigurasi HTTPS Lokal
+
+Aplikasi menggunakan domain lokal berikut:
+
+```text
+https://project.test
+```
+
+Buat sertifikat SSL dan private key secara mandiri menggunakan perangkat seperti mkcert.
+
+Pastikan konfigurasi hostname dan lokasi sertifikat sesuai dengan pengaturan Nginx.
+
+Jangan menggunakan private key yang sebelumnya pernah terpublikasi.
+
+### 4. Menjalankan Docker
 
 ```bash
 docker compose up -d --build
 ```
 
-### 4. Pasang dependensi PHP
+### 5. Instalasi Dependensi PHP
 
 ```bash
 docker compose exec php composer install
 ```
 
-### 5. Buat application key
+### 6. Inisialisasi Laravel
+
+Khusus instalasi baru yang belum memiliki APP_KEY:
 
 ```bash
 docker compose exec php php artisan key:generate
 ```
 
-### 6. Jalankan migrasi dan seeder
+Jalankan migrasi dan seeder hanya pada basis data pengembangan yang sesuai.
 
 ```bash
 docker compose exec php php artisan migrate --seed
 ```
 
-Jangan menjalankan perintah reset basis data pada lingkungan yang telah berisi data penting.
-
-### 7. Buat symbolic link storage
+### 7. Konfigurasi Storage
 
 ```bash
 docker compose exec php php artisan storage:link
 ```
 
-### 8. Pasang dan bangun aset frontend
+### 8. Instalasi Aset Frontend
 
 ```bash
 cd src
+
 npm install
+
 npm run build
+
 cd ..
 ```
 
-Untuk pengembangan frontend:
-
-```bash
-cd src
-npm run dev
-```
-
-### 9. Bersihkan cache Laravel
+### 9. Membersihkan Cache Aplikasi
 
 ```bash
 docker compose exec php php artisan optimize:clear
+```
+
+### 10. Memeriksa Status Container
+
+```bash
+docker compose ps
 ```
 
 ---
 
 ## Konfigurasi Lingkungan
 
-Konfigurasi utama berada pada:
+Konfigurasi utama aplikasi berada pada:
 
 ```text
 src/.env
 ```
 
-Variabel yang perlu diperiksa:
+Berikut merupakan contoh variabel konfigurasi yang diperlukan.
 
 ```dotenv
-APP_NAME="Pola Makan Sehat"
+APP_NAME="Meal Plan"
 APP_ENV=local
 APP_KEY=
 APP_DEBUG=true
@@ -343,7 +464,7 @@ DB_USERNAME=
 DB_PASSWORD=
 ```
 
-Untuk autentikasi Google, tambahkan konfigurasi sesuai implementasi proyek:
+Konfigurasi tambahan untuk autentikasi Google:
 
 ```dotenv
 GOOGLE_CLIENT_ID=
@@ -351,7 +472,7 @@ GOOGLE_CLIENT_SECRET=
 GOOGLE_REDIRECT_URI=
 ```
 
-Untuk layanan email:
+Konfigurasi layanan email:
 
 ```dotenv
 MAIL_MAILER=
@@ -364,241 +485,172 @@ MAIL_FROM_ADDRESS=
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
-Jangan memasukkan file `.env`, kata sandi, token, atau kredensial produksi ke repositori Git.
-
----
-
-## Menjalankan Aplikasi
-
-Menjalankan container:
-
-```bash
-docker compose up -d
-```
-
-Melihat status container:
-
-```bash
-docker compose ps
-```
-
-Melihat log:
-
-```bash
-docker compose logs -f
-```
-
-Menghentikan container:
-
-```bash
-docker compose down
-```
-
-Lingkungan lokal proyek menggunakan alamat:
-
-```text
-https://project.test
-```
-
-Alamat dapat berbeda sesuai konfigurasi host dan `APP_URL`.
+Jangan memublikasikan konfigurasi asli, password, token, API key, maupun kredensial lainnya ke repository.
 
 ---
 
 ## Akses Panel Administrator
 
-Panel administrator hanya dapat diakses oleh akun yang memiliki peran dan izin sesuai konfigurasi Filament dan Filament Shield.
+Panel administrator menggunakan Filament dengan pembatasan akses berdasarkan peran dan izin.
 
-Untuk membuat pengguna Filament baru:
+Pada instalasi baru, akun Filament dapat dibuat menggunakan:
 
 ```bash
 docker compose exec php php artisan make:filament-user
 ```
 
-Setelah akun dibuat, berikan peran administrator atau `super_admin` sesuai mekanisme yang digunakan oleh proyek.
+Peran dan izin administrator harus diberikan sesuai dengan konfigurasi aplikasi.
 
-Jangan menuliskan kredensial administrator pada README atau repositori publik.
+Informasi akun dan kata sandi administrator tidak dicantumkan pada dokumentasi publik.
 
 ---
 
-## Pengujian
+## Pengujian dan Quality Assurance
 
-Pemeriksaan sintaks PHP:
-
-```bash
-docker compose exec php php -l app/Livewire/User/MealPlanSaya.php
-```
-
-Menjalankan pengujian Laravel:
+Aplikasi menyediakan dukungan pengujian melalui Laravel.
 
 ```bash
 docker compose exec php php artisan test
 ```
 
-Memeriksa dan membangun view Blade:
+### Skenario Pengujian
 
-```bash
-docker compose exec php php artisan view:clear
-docker compose exec php php artisan view:cache
-```
+| Modul | Skenario Pengujian |
+| :--- | :--- |
+| Autentikasi | Registrasi, login, dan logout. |
+| Profil | Perubahan informasi pribadi dan data tubuh. |
+| Nutrisi | Perhitungan kebutuhan kalori harian. |
+| Koleksi Makanan | Penambahan, perubahan, penghapusan, pencarian, dan penyaringan data. |
+| Rencana Makan | Penyusunan menu dan status konsumsi. |
+| Makanan Tambahan | Pencatatan makanan di luar rencana. |
+| Daftar Belanja | Pengelolaan item dan status pembelian. |
+| Administrator | Pengelolaan data dan hak akses. |
+| Antarmuka | Responsivitas pada desktop, tablet, dan perangkat mobile. |
 
-Membersihkan cache:
-
-```bash
-docker compose exec php php artisan optimize:clear
-```
-
-Skenario utama yang perlu diuji:
-
-1. Registrasi dan login.
-2. Pembaruan data tubuh.
-3. Perhitungan target kalori.
-4. CRUD makanan pribadi.
-5. Pencarian dan filter makanan.
-6. Penambahan makanan ke rencana.
-7. Penandaan status konsumsi.
-8. Pencatatan makanan tambahan.
-9. Penyimpanan makanan tambahan ke koleksi.
-10. Penambahan item daftar belanja.
-11. Sinkronisasi item yang sudah dibeli ke pilihan rencana makan.
-12. Pengelolaan data melalui panel administrator.
-13. Responsivitas pada desktop, tablet, dan telepon seluler.
+Daftar tersebut merupakan cakupan skenario pengujian dan bukan pernyataan bahwa seluruh pengujian telah berhasil.
 
 ---
 
-## API dan Dokumentasi
+## Dokumentasi API
 
-API dilindungi menggunakan Laravel Sanctum. Dokumentasi endpoint dibuat melalui Scramble, sedangkan sumber daya Filament menggunakan Filament API Service.
+Aplikasi menggunakan Laravel Sanctum sebagai autentikasi berbasis token dan Scramble untuk dokumentasi endpoint API.
 
-Lokasi dokumentasi API mengikuti konfigurasi route Scramble pada aplikasi. Pastikan akun atau token yang digunakan memiliki izin yang sesuai sebelum melakukan pengujian endpoint.
+Layanan API dikembangkan untuk mendukung integrasi dan pengembangan aplikasi lebih lanjut.
 
-Jangan memublikasikan token autentikasi pada dokumentasi, commit, tangkapan layar, atau issue GitHub.
+Lokasi dokumentasi endpoint serta hak akses mengikuti konfigurasi route pada aplikasi.
 
----
-
-## Deployment
-
-Gambaran umum deployment:
-
-1. Clone atau tarik perubahan terbaru dari repositori.
-2. Salin dan isi `.env` produksi.
-3. Bangun container Docker.
-4. Pasang dependensi Composer dengan konfigurasi produksi.
-5. Jalankan migrasi basis data.
-6. Bangun aset frontend.
-7. Buat symbolic link storage.
-8. Bersihkan dan optimalkan cache Laravel.
-9. Pastikan Nginx, PHP, basis data, SSL, dan domain berjalan.
-10. Periksa log aplikasi setelah deployment.
-
-Contoh perintah produksi:
-
-```bash
-git pull origin main
-
-docker compose up -d --build
-
-docker compose exec php composer install \
-  --no-dev \
-  --optimize-autoloader
-
-docker compose exec php php artisan migrate --force
-docker compose exec php php artisan storage:link
-docker compose exec php php artisan optimize:clear
-docker compose exec php php artisan optimize
-```
-
-Sebelum deployment, lakukan pencadangan basis data dan berkas yang diunggah pengguna.
+Token autentikasi dan informasi sensitif lainnya tidak boleh dicantumkan pada dokumentasi publik.
 
 ---
 
-## Tangkapan Layar
+## Pengalaman Deployment
 
-Simpan tangkapan layar pada direktori berikut agar dapat ditampilkan pada README:
+Aplikasi Meal Plan sebelumnya telah melalui proses deployment menggunakan Virtual Private Server (VPS).
 
-```text
-docs/screenshots/
-```
+Tahapan deployment meliputi:
 
-Struktur yang disarankan:
+- Konfigurasi lingkungan aplikasi.
+- Konfigurasi Docker dan container.
+- Instalasi dependensi PHP dan Laravel.
+- Pengelolaan basis data MariaDB.
+- Pembangunan aset frontend.
+- Konfigurasi Nginx.
+- Konfigurasi domain dan HTTPS.
+- Pemeriksaan ketersediaan aplikasi.
 
-```text
-docs/screenshots/
-├── login.png
-├── register.png
-├── dashboard.png
-├── makanan.png
-├── meal-plan.png
-├── daftar-belanja.png
-├── profil.png
-└── admin-panel.png
-```
+### Status Deployment
 
-Contoh pemasangan gambar:
+| Lingkungan | Status |
+| :--- | :--- |
+| Pengembangan Lokal | Terkonfigurasi |
+| Docker Environment | Terkonfigurasi |
+| Deployment VPS | Pernah Dideploy |
+| Live Demo | Saat Ini Tidak Tersedia |
 
-```md
-![Dashboard pengguna](docs/screenshots/dashboard.png)
-```
+Aplikasi sebelumnya dapat diakses melalui lingkungan hosting. Namun, akses live demo saat ini tidak tersedia karena masa aktif hosting telah berakhir.
 
-<!--
-Aktifkan bagian berikut setelah berkas tangkapan layar tersedia.
+---
 
-### Halaman Login
-![Halaman login](docs/screenshots/login.png)
+## Kompetensi Teknis dalam Proyek
 
-### Dashboard Pengguna
-![Dashboard pengguna](docs/screenshots/dashboard.png)
+Proyek ini mencakup penerapan berbagai konsep pengembangan perangkat lunak, antara lain:
 
-### Koleksi Makanan
-![Koleksi makanan](docs/screenshots/makanan.png)
-
-### Rencana Makan
-![Rencana makan](docs/screenshots/meal-plan.png)
-
-### Daftar Belanja
-![Daftar belanja](docs/screenshots/daftar-belanja.png)
-
-### Panel Administrator
-![Panel administrator](docs/screenshots/admin-panel.png)
--->
+- Full-Stack Web Development.
+- Software Engineering.
+- System Analysis and Design.
+- Perancangan dan pengelolaan basis data.
+- Pengembangan antarmuka pengguna.
+- Autentikasi dan otorisasi.
+- Pengelolaan data berbasis CRUD.
+- Implementasi logika bisnis.
+- Pengembangan dan dokumentasi REST API.
+- Containerization menggunakan Docker.
+- Konfigurasi web server.
+- Deployment aplikasi.
+- Software Testing dan Quality Assurance.
+- Dokumentasi teknis perangkat lunak.
 
 ---
 
 ## Catatan Keamanan
 
-- Jangan commit file `.env`.
-- Jangan menyimpan kata sandi, token, atau secret di dalam kode.
-- Gunakan HTTPS pada lingkungan produksi.
-- Batasi panel administrator berdasarkan peran.
-- Validasi seluruh input pengguna.
+- Jangan memasukkan file `.env` ke repository.
+- Jangan memublikasikan password, token, dan private key.
+- Gunakan sertifikat SSL yang dibuat secara mandiri.
+- Terapkan pembatasan akses berdasarkan peran.
+- Lakukan validasi terhadap input pengguna.
 - Lakukan pencadangan basis data secara berkala.
-- Periksa log Laravel dan Nginx apabila terjadi error.
-- Jalankan migrasi produksi menggunakan opsi `--force`.
-- Jangan menjalankan perintah reset atau seed ulang pada basis data produksi tanpa pencadangan.
+- Gunakan HTTPS pada lingkungan produksi.
+- Nonaktifkan APP_DEBUG pada lingkungan produksi.
+- Periksa keamanan riwayat commit sebelum memublikasikan repository.
+- Hindari perintah reset database pada lingkungan yang memiliki data penting.
 
 ---
 
-## Kontributor
+## Pengembang
 
-**Adeliar Rizky Cantika**  
-NIM: 20240801059  
-Program Studi Sistem Informasi  
-Fakultas Ilmu Komputer  
-Universitas Esa Unggul
-
-Repositori:
-
-[github.com/adeliarizkycantika/project](https://github.com/adeliarizkycantika/project)
+<table>
+  <tr>
+    <td>
+      <strong>Adelia Rizky Cantika</strong>
+      <br/>
+      Mahasiswa Teknik Informatika
+      <br/>
+      Fakultas Ilmu Komputer
+      <br/>
+      Universitas Esa Unggul
+      <br/><br/>
+      <a href="https://github.com/adeliarizkycantika">
+        <img src="https://img.shields.io/badge/GitHub-Lihat%20Profil-211B35?style=for-the-badge&logo=github&logoColor=white"/>
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Lisensi dan Penggunaan
 
-Proyek ini dibuat untuk kebutuhan akademik Capstone Project.
+Proyek ini dikembangkan untuk kebutuhan akademik Capstone Project di Universitas Esa Unggul.
 
-Hak penggunaan, pengembangan, dan distribusi mengikuti kebijakan pemilik repositori. Tambahkan berkas lisensi secara terpisah apabila proyek akan dipublikasikan sebagai perangkat lunak sumber terbuka.
+Hak penggunaan, pengembangan, dan distribusi mengikuti hak dan izin pemilik proyek.
+
+Dokumentasi ini tidak memberikan lisensi perangkat lunak sumber terbuka secara otomatis.
 
 ---
 
 ## Disclaimer
 
-Sistem ini memberikan estimasi kebutuhan kalori berdasarkan data yang dimasukkan pengguna. Hasil yang ditampilkan bukan diagnosis medis dan tidak menggantikan konsultasi dengan dokter, ahli gizi, atau tenaga kesehatan profesional.
+Aplikasi ini memberikan estimasi kebutuhan kalori dan informasi nutrisi berdasarkan data yang dimasukkan oleh pengguna.
+
+Informasi yang ditampilkan berfungsi sebagai alat bantu perencanaan pola makan dan tidak menggantikan diagnosis, rekomendasi medis, maupun konsultasi dengan dokter atau ahli gizi.
+
+---
+
+<p align="center">
+  <i>Terus belajar, mengembangkan, dan menciptakan solusi melalui teknologi.</i>
+</p>
+
+<p align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:211B35,50:71539D,100:B49AD8&height=100&section=footer" alt="Footer"/>
+</p>
